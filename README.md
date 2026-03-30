@@ -85,6 +85,11 @@ This is the place for you to write reflections:
 
 
 #### Reflection Publisher-2
+1. Pemisahan antara Model, Service, dan Repository dilakukan untuk menerapkan prinsip separation of concerns dan meningkatkan maintainability. Model dalam MVC memang mencakup data dan logika bisnis, namun jika semua tanggung jawab tersebut digabungkan dalam satu komponen, maka kode akan menjadi sulit dikelola dan diuji. Dengan memisahkan Repository sebagai pengelola akses data dan Service sebagai pengelola logika bisnis, setiap komponen memiliki tanggung jawab yang jelas, sehingga perubahan pada satu bagian tidak berdampak besar pada bagian lain. Selain itu, pendekatan ini juga mempermudah unit test dan meningkatkan skalabilitas sistem.
+
+2. Jika hanya menggunakan Model tanpa pemisahan ke dalam Service dan Repository, maka setiap model seperti Program, Subscriber, dan Notification akan menangani terlalu banyak tanggung jawab sekaligus, mulai dari penyimpanan data hingga logika bisnis. Hal ini dapat menyebabkan kompleksitas kode meningkat secara signifikan karena adanya ketergantungan yang erat antar model, misalnya ketika satu model harus langsung mengakses atau memodifikasi model lain. Sehingga, kode menjadi sulit dipahami, diuji, dan dikembangkan lebih lanjut.
+
+3. Saya telah mengeksplorasi sedikit penggunaan Postman dan menemukan bahwa alat ini sangat membantu dalam proses pengujian API yang sedang dikembangkan. Dengan Postman, saya dapat dengan mudah mengirim berbagai jenis HTTP request, mengatur parameter, serta melihat respons secara langsung tanpa perlu membuat antarmuka pengguna terlebih dahulu. Fitur pemilihan tipe http request membuat saya tertarik karena adanya banyak tipe yang bisa dipilih dan saya yakin akan berguna dalam tugas kelompok saya.
 
 
 #### Reflection Publisher-3
