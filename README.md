@@ -77,10 +77,14 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
-Dalam Observer pattern, Subscriber biasanya didefinisikan sebagai interface (atau trait dalam Rust) agar publisher tidak bergantung pada implementasi konkret dari subscriber. Dengan adanya trait, kita bisa memiliki berbagai jenis subscriber dengan perilaku berbeda tetapi tetap mengikuti kontrak/template yang sama. Pada kasus BambangShop, jika sistem hanya memiliki satu jenis subscriber dengan struktur dan perilaku yang seragam, maka penggunaan satu struct saja sebenarnya sudah cukup. Namun, jika ingin membuat sistem lebih fleksibel dan scalable ke depannya, maka penggunaan trait tetap diperlukan.
+1. Dalam Observer pattern, Subscriber biasanya didefinisikan sebagai interface (atau trait dalam Rust) agar publisher tidak bergantung pada implementasi konkret dari subscriber. Dengan adanya trait, kita bisa memiliki berbagai jenis subscriber dengan perilaku berbeda tetapi tetap mengikuti kontrak/template yang sama. Pada kasus BambangShop, jika sistem hanya memiliki satu jenis subscriber dengan struktur dan perilaku yang seragam, maka penggunaan satu struct saja sebenarnya sudah cukup. Namun, jika ingin membuat sistem lebih fleksibel dan scalable ke depannya, maka penggunaan trait tetap diperlukan.
+
+2. Penggunaan Vec (list) sebenarnya cukup jika hanya digunakan untuk menyimpan kumpulan subscriber dan tidak membutuhkan pencarian yang kompleks atau akses berdasarkan key tertentu. Namun, karena id pada Program dan url pada Subscriber bersifat unik, maka struktur data seperti map/dictionary yang digunakan. Dengan menggunakan DashMap, kita bisa menyimpan data dalam bentuk key-value sehingga pencarian, penambahan, dan penghapusan data menjadi lebih efisien. Selain itu, DashMap juga mendukung akses secara concurrent (multi-threaded).
+
+3. Singleton pattern hanya menjamin bahwa hanya ada satu instance dari SUBSCRIBERS, tetapi tidak menjamin thread safety. Masalah utama di sini adalah akses bersamaan (concurrent access), bukan sekadar jumlah instance. Tanpa mekanisme seperti Mutex, RwLock, atau struktur khusus, Singleton tetap bisa menyebabkan race condition. DashMap sudah menyediakan thread-safe HashMap tanpa perlu mengatur locking manual, sehingga lebih aman dan praktis.
+
 
 #### Reflection Publisher-2
-Penggunaan Vec (list) sebenarnya cukup jika hanya digunakan untuk menyimpan kumpulan subscriber dan tidak membutuhkan pencarian yang kompleks atau akses berdasarkan key tertentu. Namun, karena id pada Program dan url pada Subscriber bersifat unik, maka struktur data seperti map/dictionary yang digunakan. Dengan menggunakan DashMap, kita bisa menyimpan data dalam bentuk key-value sehingga pencarian, penambahan, dan penghapusan data menjadi lebih efisien. Selain itu, DashMap juga mendukung akses secara concurrent (multi-threaded).
+
 
 #### Reflection Publisher-3
-Singleton pattern hanya menjamin bahwa hanya ada satu instance dari SUBSCRIBERS, tetapi tidak menjamin thread safety. Masalah utama di sini adalah akses bersamaan (concurrent access), bukan sekadar jumlah instance. Tanpa mekanisme seperti Mutex, RwLock, atau struktur khusus, Singleton tetap bisa menyebabkan race condition. DashMap sudah menyediakan thread-safe HashMap tanpa perlu mengatur locking manual, sehingga lebih aman dan praktis.
