@@ -93,3 +93,8 @@ This is the place for you to write reflections:
 
 
 #### Reflection Publisher-3
+1. Pada tutorial ini, variasi Observer Pattern yang digunakan adalah Push model, di mana publisher secara langsung mengirimkan data atau notifikasi kepada setiap subscriber saat terjadi suatu event.
+
+2. Jika menggunakan Pull model, di mana subscriber harus mengambil data sendiri dari publisher, terdapat beberapa keuntungan seperti fleksibilitas dalam menentukan data apa yang dibutuhkan oleh masing-masing subscriber serta pengurangan beban pengiriman data yang tidak diperlukan. Namun, kekurangannya adalah meningkatnya kompleksitas implementasi karena subscriber harus mengetahui cara mengakses data dari publisher, serta berpotensi menambah latency akibat adanya proses permintaan tambahan.
+
+3. Jika tidak menggunakan multi-threading dalam proses notifikasi, maka pengiriman notifikasi ke setiap subscriber akan dilakukan secara sequential, yaitu satu per satu. Hal ini dapat menyebabkan penurunan performa, terutama jika jumlah subscriber banyak atau terdapat subscriber yang lambat dalam merespons. Akibatnya, seluruh proses notifikasi bisa terhambat hanya karena satu subscriber, sehingga meningkatkan waktu tunggu secara keseluruhan.
